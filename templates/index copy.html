@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Google Sheet Reader</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+<div class="search-panel">
+<input type="text" id="sheetUrl" placeholder="Input Google Sheet URL">
+<button id="btnOpen">Open</button>
+<select id="columnType">
+<option value="Booking No">Booking No</option>
+<option value="Container No">Container No</option>
+</select>
+<button id="btnExecute">Execute</button>
+</div>
+
+<div class="result-panel">
+<div class="toolbar">
+<span>Result Container List</span>
+<button id="btnCopy">📋 Copy</button>
+</div>
+<textarea id="resultArea" readonly></textarea>
+</div>
+</div>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

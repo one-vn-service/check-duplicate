@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Google Sheet Reader</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+<div class="search-panel">
+<input type="text" id="sheetUrl" placeholder="Input Google Sheet URL">
+<button id="btnOpen">Open</button>
+<select id="columnType">
+<option value="Booking No">Booking No</option>
+<option value="Container No">Container No</option>
+</select>
+<button id="btnExecute">Execute</button>
+</div>
+
+<div class="result-panel">
+<div class="toolbar">
+<span id="resultTitle">Result Booking Number List</span>
+<button id="btnCopy">📋 Copy</button>
+</div>
+<textarea id="resultArea" readonly></textarea>
+</div>
+<div class="total-panel">
+    <label><b>Total :</b></label>
+    <input type="text"
+           id="totalContainer"
+           value="0"
+           readonly>
+</div>
+<hr style="margin:30px 0;">
+
+<!-- Search Area 2 -->
+<div class="search-panel">
+    <input type="text"
+           id="sheetUrl2"
+           placeholder="Input Google Sheet URL">
+
+    <button id="btnOpen2">Open</button>
+
+    <select id="columnType2">
+        <option value="Booking No">Booking No</option>
+        <option value="Container No">Container No</option>
+    </select>
+
+    <button id="btnExecute1">Execute</button>
+</div>
+
+<!-- Result Area 2 -->
+<div class="compare-panel">
+
+    <div class="result-block">
+        <div class="toolbar">
+            <span id="resultTitle1">Booking Number Exist</span>
+            <button id="btnCopyExist">📋 Copy</button>
+        </div>
+        <textarea id="existArea" readonly></textarea>
+        <div class="total-panel">
+            <label><b>Total :</b></label>
+            <input type="text"
+                id="totalContainer1"
+                value="0"
+                readonly>
+        </div>
+    </div>
+
+    <div class="result-block">
+        <div class="toolbar">
+            <span id="resultTitle2">Booking Number Not Exist</span>
+            <button id="btnCopyNotExist">📋 Copy</button>
+        </div>
+        <textarea id="notExistArea" readonly></textarea>
+        <div class="total-panel">
+            <label><b>Total :</b></label>
+            <input type="text"
+                id="totalContainer2"
+                value="0"
+                readonly>
+        </div>
+    </div>
+
+</div>
+</div>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Email Duplicate Checker</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h2>Email Duplicate Checker</h2>
+
+<div class="email-container">
+
+    <div class="email-panel">
+
+        <div class="toolbar">
+            <span>Email Input</span>
+        </div>
+
+        <textarea id="inputEmails"
+                  placeholder="Input email list, one email per line"></textarea>
+
+        <div class="total-panel">
+            <label>Total:</label>
+            <input type="text"
+                   id="inputTotal"
+                   value="0"
+                   readonly>
+        </div>
+
+    </div>
+
+    <div class="button-panel">
+        <button id="btnCheckDuplicate">
+            Check Duplicate Email
+        </button>
+    </div>
+
+    <div class="email-panel">
+
+        <div class="toolbar">
+            <span>Email Result</span>
+            <button id="btnCopyResult">📋 Copy</button>
+        </div>
+
+        <textarea id="resultEmails"
+                  readonly></textarea>
+
+        <div class="total-panel">
+            <label>Total:</label>
+            <input type="text"
+                   id="resultTotal"
+                   value="0"
+                   readonly>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static',
+filename='email_duplicate.js') }}"></script>
+
+</body>
+</html>
